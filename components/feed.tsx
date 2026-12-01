@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import Lenis from "lenis";
 import { LogoMark } from "@/components/logo-mark";
 import {
   certifications,
@@ -33,16 +34,35 @@ function readView(): View {
 export function Feed() {
   const [view, setView] = useState<View>("projects");
   const column = useRef<HTMLElement>(null);
+  const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
     const sync = () => {
       setView(readView());
+      lenisRef.current?.scrollTo(0, { immediate: true });
       column.current?.scrollTo(0, 0);
     };
     sync();
     window.addEventListener("hashchange", sync);
     return () => window.removeEventListener("hashchange", sync);
   }, []);
+
+  useEffect(() => {
+    const wrapper = column.current;
+    const content = wrapper?.querySelector<HTMLElement>("[data-lenis-content]");
+    if (!wrapper || !content) return;
+    const lenis = new Lenis({
+      wrapper,
+      content,
+      autoRaf: true,
+      lerp: 0.12,
+    });
+    lenisRef.current = lenis;
+    return () => {
+      lenis.destroy();
+      lenisRef.current = null;
+    };
+  }, [view]);
 
   return (
     <div className="relative z-10 flex h-dvh w-full font-medium">
@@ -71,6 +91,7 @@ export function Feed() {
       </aside>
 
       <section ref={column} className="h-dvh min-w-0 w-full overflow-y-auto border-line lg:w-1/2 lg:border-x">
+        <div data-lenis-content>
         <header className="sticky top-0 z-20 flex items-center gap-3 border-b border-line bg-paper/90 px-4 py-3 backdrop-blur-md">
           <Avatar className="h-9 w-9" />
           <h1 className="text-xl font-semibold tracking-[-0.02em]">{titles[view]}</h1>
@@ -80,6 +101,7 @@ export function Feed() {
         {view === "about" ? <AboutFeed /> : null}
         {view === "contact" ? <ContactFeed /> : null}
         <div className="h-16 lg:hidden" />
+        </div>
       </section>
 
       <aside className="hidden h-dvh w-1/4 min-w-0 shrink-0 flex-col gap-4 overflow-y-auto px-4 py-3 lg:flex">
