@@ -62,6 +62,15 @@ export function Nav() {
                 </li>
               );
             })}
+            <li>
+              <a
+                href={profile.cv}
+                download="Kehinde-Fagbenro-CV.pdf"
+                className="text-[10px] uppercase tracking-[0.14em] text-ink-soft transition-colors hover:text-ink sm:text-[11px] sm:tracking-[0.18em]"
+              >
+                CV
+              </a>
+            </li>
           </ul>
         </nav>
       </div>

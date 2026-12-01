@@ -5,6 +5,7 @@ const links = [
   { label: "LinkedIn", href: profile.linkedin },
   { label: "GitHub", href: profile.github },
   { label: profile.phone, href: profile.phoneHref },
+  { label: "Download CV", href: profile.cv, download: "Kehinde-Fagbenro-CV.pdf" },
 ];
 
 export function Contact() {
@@ -46,6 +47,7 @@ export function Contact() {
                   {...(external
                     ? { target: "_blank", rel: "noreferrer" }
                     : {})}
+                  {...("download" in link ? { download: link.download } : {})}
                   className="text-[11px] uppercase tracking-[0.18em] text-ink underline decoration-ink/25 underline-offset-4 hover:text-copper hover:decoration-copper"
                 >
                   {link.label}
@@ -58,9 +60,11 @@ export function Contact() {
           })}
         </ul>
 
-        <footer className="mt-20 flex items-center justify-between border-t border-line pt-6 text-[11px] uppercase tracking-[0.18em] text-ink-soft">
-          <span>The desk is open</span>
-          <span>2026</span>
+        <footer className="mt-20 flex items-end justify-between gap-6 border-t border-line pt-6 text-ink-soft">
+          <p className="max-w-md text-sm leading-relaxed">
+            Frontend engineer. I build interfaces in React, TypeScript, and Vue.
+          </p>
+          <span className="shrink-0 text-[11px] uppercase tracking-[0.18em]">2026</span>
         </footer>
       </div>
     </section>

@@ -10,6 +10,7 @@ export const profile = {
   phoneHref: "tel:+2349069991722",
   linkedin: "https://www.linkedin.com/in/kehinde-fagbenro-0b3711259/",
   github: "https://github.com/Kenny-svg",
+  cv: "/Kehinde-Fagbenro-CV.pdf",
   summary:
     "I make interfaces that behave. React and TypeScript most days, Vue when the brief insists, and a little on-chain work when a wallet belongs in the story.",
   about:
@@ -73,7 +74,7 @@ export const projects: Project[] = [
     index: "04",
     title: "Abiola Olunrebi",
     summary:
-      "A portfolio for a social and content practice. The desk is handled.",
+      "A portfolio for a social and content practice.",
     stack: "Portfolio",
     lane: "Web2",
     live: "https://abiola-smoky.vercel.app/",
