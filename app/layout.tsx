@@ -29,8 +29,15 @@ export const metadata: Metadata = {
     title: "Kehinde Fagbenro — Frontend Engineer",
     description:
       "Interfaces with a pulse. React, TypeScript, and Vue, plus a little on-chain work.",
+    url: "https://omokehinde-dev.vercel.app",
     type: "website",
     locale: "en_NG",
+  },
+  twitter: {
+    card: "summary",
+    title: "Kehinde Fagbenro — Frontend Engineer",
+    description:
+      "Interfaces with a pulse. React, TypeScript, and Vue, plus a little on-chain work.",
   },
 };
 
