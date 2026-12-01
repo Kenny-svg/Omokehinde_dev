@@ -121,10 +121,11 @@ export function Feed() {
               <a
                 href={`#${item}`}
                 aria-current={view === item ? "page" : undefined}
-                className={`block py-3 text-center text-[11px] ${
+                className={`flex flex-col items-center gap-1 py-2 text-[11px] ${
                   view === item ? "font-semibold text-ink" : "text-ink-soft"
                 }`}
               >
+                <NavIcon view={item} current={view === item} />
                 {titles[item]}
               </a>
             </li>
@@ -132,6 +133,14 @@ export function Feed() {
         </ul>
       </nav>
     </div>
+  );
+}
+
+function NavIcon({ view, current }: { view: View; current: boolean }) {
+  return (
+    <svg viewBox="0 0 24 24" className="h-6 w-6 shrink-0" fill="none" stroke="currentColor" strokeWidth={current ? 2.2 : 1.7} aria-hidden="true">
+      <path d={navIcons[view]} strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
   );
 }
 
@@ -157,9 +166,7 @@ function SideNav({ view }: { view: View }) {
                   current ? "font-semibold text-ink" : "text-ink"
                 }`}
               >
-                <svg viewBox="0 0 24 24" className="h-6 w-6 shrink-0" fill="none" stroke="currentColor" strokeWidth={current ? 2.2 : 1.7} aria-hidden="true">
-                  <path d={navIcons[item]} strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
+                <NavIcon view={item} current={current} />
                 {titles[item]}
               </a>
             </li>
