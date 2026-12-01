@@ -96,7 +96,9 @@ export function Feed() {
           <a href="#projects" className="flex h-9 w-9 shrink-0 items-center justify-center text-ink lg:hidden" aria-label={profile.name}>
             <LogoMark className="h-8 w-8" />
           </a>
-          <Avatar className="h-9 w-9" />
+          <span className="hidden lg:inline-flex">
+            <Avatar className="h-9 w-9" />
+          </span>
           <h1 className="min-w-0 flex-1 text-xl font-semibold tracking-[-0.02em] max-lg:text-center">{titles[view]}</h1>
           <span className="lg:hidden">
             <ThemeButton />
