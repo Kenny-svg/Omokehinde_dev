@@ -19,10 +19,12 @@ const geist = Geist({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://omokehinde-dev.vercel.app"),
   title: "Kehinde Fagbenro — Frontend Engineer",
   description:
     "Kehinde Fagbenro makes interfaces that behave, in React, TypeScript, and Vue, with a little on-chain work when the story needs a wallet.",
   authors: [{ name: "Kehinde Fagbenro" }],
+  alternates: { canonical: "/" },
   openGraph: {
     title: "Kehinde Fagbenro — Frontend Engineer",
     description:
