@@ -101,7 +101,7 @@ export function Feed() {
           </span>
           <h1 className="min-w-0 flex-1 text-xl font-semibold tracking-[-0.02em] max-lg:text-center">{titles[view]}</h1>
           <span className="lg:hidden">
-            <ThemeButton />
+            <ThemeButton icon />
           </span>
         </header>
         {view === "projects" ? <ProjectFeed /> : null}
@@ -463,17 +463,23 @@ function subscribe(onStoreChange: () => void) {
   return () => window.removeEventListener("themechange", onStoreChange);
 }
 
-function ThemeButton() {
+function ThemeButton({ icon = false }: { icon?: boolean }) {
   const theme = useSyncExternalStore(
     subscribe,
     () => (document.documentElement.dataset.theme === "web3" ? "web3" : "web2"),
     () => "web2",
   );
+  const label = theme === "web2" ? "Night" : "Day";
 
   return (
     <button
       type="button"
-      className="shrink-0 rounded-full px-2 py-1 text-[13px] text-ink-soft hover:bg-ink/5 hover:text-ink"
+      aria-label={label}
+      className={
+        icon
+          ? "flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-ink hover:bg-ink/5"
+          : "shrink-0 rounded-full px-2 py-1 text-[13px] text-ink-soft hover:bg-ink/5 hover:text-ink"
+      }
       onClick={() => {
         const next = theme === "web2" ? "web3" : "web2";
         document.documentElement.dataset.theme = next;
@@ -481,7 +487,22 @@ function ThemeButton() {
         window.dispatchEvent(new Event("themechange"));
       }}
     >
-      {theme === "web2" ? "Night" : "Day"}
+      {icon ? <ThemeIcon night={theme === "web2"} /> : label}
     </button>
+  );
+}
+
+function ThemeIcon({ night }: { night: boolean }) {
+  return (
+    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+      {night ? (
+        <path d="M20 14.5A8 8 0 0 1 9.5 4 7 7 0 1 0 20 14.5z" strokeLinecap="round" strokeLinejoin="round" />
+      ) : (
+        <>
+          <circle cx="12" cy="12" r="3.5" />
+          <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4" strokeLinecap="round" />
+        </>
+      )}
+    </svg>
   );
 }
