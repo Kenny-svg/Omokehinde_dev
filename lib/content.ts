@@ -39,6 +39,39 @@ export type Project = {
 export const projects: Project[] = [
   {
     index: "01",
+    title: "Atlas Capital",
+    summary:
+      "Sign-in for Atlas Capital ERP, one system for investments, portfolio oversight, finance, compliance, and people.",
+    stack: "React",
+    lane: "Web2",
+    live: "https://atlas-capital-indol.vercel.app/login",
+    image: "/work/atlas.png",
+    alt: "Atlas Capital ERP sign-in",
+  },
+  {
+    index: "02",
+    title: "KenBoard",
+    summary:
+      "Project and issue tracking with kanban boards, sortable lists, and a change history for every ticket.",
+    stack: "React",
+    lane: "Web2",
+    live: "https://kenboard-eta.vercel.app/login",
+    image: "/work/kenboard.png",
+    alt: "KenBoard sign-in",
+  },
+  {
+    index: "03",
+    title: "Brochthis",
+    summary:
+      "Give it a company and a homepage. It reads the site and writes a short brochure for customers, investors, and recruits.",
+    stack: "React",
+    lane: "Web2",
+    live: "https://brochthis.vercel.app/",
+    image: "/work/brochthis.png",
+    alt: "Brochthis brochure maker",
+  },
+  {
+    index: "04",
     title: "Fundall",
     summary:
       "Spend, manage, and grow. The public product for Fundall, the fintech subsidiary of Emerging Africa Group.",
@@ -49,7 +82,7 @@ export const projects: Project[] = [
     alt: "Fundall homepage",
   },
   {
-    index: "02",
+    index: "05",
     title: "Beyond PKG",
     summary:
       "A packaging house site for retail, food service, and e-commerce, from catalog through contact.",
@@ -60,7 +93,7 @@ export const projects: Project[] = [
     alt: "Beyond PKG homepage",
   },
   {
-    index: "03",
+    index: "06",
     title: "Qiniruk",
     summary:
       "Admin sign-in for Qiniruk, a find-it product built with Manaknight Digital.",
@@ -71,7 +104,7 @@ export const projects: Project[] = [
     alt: "Qiniruk admin login",
   },
   {
-    index: "04",
+    index: "07",
     title: "Abiola Olunrebi",
     summary:
       "A portfolio for a social and content practice.",
@@ -83,7 +116,7 @@ export const projects: Project[] = [
     alt: "Abiola Olunrebi portfolio",
   },
   {
-    index: "05",
+    index: "08",
     title: "FlareRamp Signal",
     summary:
       "A mint ramp from XRPL Testnet to Coston2 FXRP: check, sign, prove, and mint.",
@@ -95,7 +128,7 @@ export const projects: Project[] = [
     alt: "FlareRamp Signal interface",
   },
   {
-    index: "06",
+    index: "09",
     title: "LocalDAO",
     summary:
       "DAO-oriented contracts for neighborhood investment, using ERC standards and an access-controlled treasury.",
