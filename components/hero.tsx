@@ -13,8 +13,7 @@ export function Hero() {
             data-hero-line="1"
             className="text-[11px] uppercase tracking-[0.22em] text-copper"
           >
-            <span className="theme-web2">01 — Pull up a chair</span>
-            <span className="theme-web3">The lamp is on</span>
+            01 — Pull up a chair
           </p>
           <h1
             data-hero-enter="name"
