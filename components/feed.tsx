@@ -182,9 +182,13 @@ function Avatar({ className = "h-10 w-10" }: { className?: string }) {
 }
 
 function ProjectFeed() {
+  const [open, setOpen] = useState(false);
+  const visible = open ? projects : projects.slice(0, 3);
+
   return (
-    <ol>
-      {projects.map((project) => (
+    <>
+      <ol>
+      {visible.map((project) => (
         <li key={project.title} className="border-b border-line px-4 py-4">
           <div className="flex gap-3">
             <Avatar className="mt-0.5 h-10 w-10" />
@@ -227,7 +231,23 @@ function ProjectFeed() {
           </div>
         </li>
       ))}
-    </ol>
+      </ol>
+      {projects.length > 3 ? (
+        <button
+          type="button"
+          onClick={(event) => {
+            const section = event.currentTarget.closest("section");
+            setOpen((current) => {
+              if (current) section?.scrollTo({ top: 0 });
+              return !current;
+            });
+          }}
+          className="w-full border-b border-line px-4 py-4 text-center text-[15px] font-semibold text-copper hover:bg-ink/5"
+        >
+          {open ? "View less" : "View more"}
+        </button>
+      ) : null}
+    </>
   );
 }
 
