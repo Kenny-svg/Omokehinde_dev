@@ -895,10 +895,7 @@ h4,
 }
 
 [data-theme="web3"] .atmosphere {
-  background:
-    radial-gradient(440px 360px at 84% -6%, rgb(228 161 90 / 0.22), transparent 68%),
-    radial-gradient(860px 560px at -12% 110%, rgb(98 62 78 / 0.42), transparent 60%);
-  animation: lamp-breathe 11s ease-in-out infinite;
+  opacity: 0;
 }
 
 [data-theme="web3"] .paper-fiber {
