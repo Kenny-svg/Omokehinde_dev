@@ -1,0 +1,380 @@
+"use client";
+
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { LogoMark } from "@/components/logo-mark";
+import {
+  certifications,
+  education,
+  experience,
+  practice,
+  profile,
+  projects,
+  protocols,
+} from "@/lib/content";
+
+const views = ["projects", "experience", "about", "contact"] as const;
+type View = (typeof views)[number];
+
+const titles: Record<View, string> = {
+  projects: "Projects",
+  experience: "Experience",
+  about: "About",
+  contact: "Contact",
+};
+
+const skillLabels = ["Frontend", "Web3", "Tools"];
+
+function readView(): View {
+  const id = window.location.hash.replace("#", "");
+  if (id === "work") return "projects";
+  return views.includes(id as View) ? (id as View) : "projects";
+}
+
+export function Feed() {
+  const [view, setView] = useState<View>("projects");
+  const column = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const sync = () => {
+      setView(readView());
+      column.current?.scrollTo(0, 0);
+    };
+    sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
+
+  return (
+    <div className="relative z-10 flex h-dvh w-full font-medium">
+      <aside className="hidden h-dvh w-1/4 min-w-0 shrink-0 flex-col justify-between px-3 py-2 lg:flex">
+        <div>
+          <a href="#projects" className="mb-1 flex h-12 w-12 items-center justify-center text-ink" aria-label={profile.name}>
+            <LogoMark className="h-8 w-8" />
+          </a>
+          <SideNav view={view} />
+          <a
+            href={profile.cv}
+            download="Kehinde-Fagbenro-CV.pdf"
+            className="mx-2 mt-3 block rounded-full bg-ink px-6 py-3 text-center text-[15px] font-semibold text-paper"
+          >
+            Download CV
+          </a>
+        </div>
+        <div className="mb-2 flex items-center gap-2 rounded-full px-3 py-2">
+          <Avatar className="h-10 w-10" />
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-[15px] font-semibold leading-5">{profile.name}</p>
+            <p className="truncate text-[14px] leading-5 text-ink-soft">@Kenny-svg</p>
+          </div>
+          <ThemeButton />
+        </div>
+      </aside>
+
+      <section ref={column} className="h-dvh min-w-0 w-full overflow-y-auto border-line lg:w-1/2 lg:border-x">
+        <header className="sticky top-0 z-20 flex items-center gap-3 border-b border-line bg-paper/90 px-4 py-3 backdrop-blur-md">
+          <Avatar className="h-9 w-9" />
+          <h1 className="text-xl font-semibold tracking-[-0.02em]">{titles[view]}</h1>
+        </header>
+        {view === "projects" ? <ProjectFeed /> : null}
+        {view === "experience" ? <ExperienceFeed /> : null}
+        {view === "about" ? <AboutFeed /> : null}
+        {view === "contact" ? <ContactFeed /> : null}
+        <div className="h-16 lg:hidden" />
+      </section>
+
+      <aside className="hidden h-dvh w-1/4 min-w-0 shrink-0 flex-col gap-4 overflow-y-auto px-4 py-3 lg:flex">
+        <ProfileCard />
+      </aside>
+
+      <nav
+        aria-label="Sections"
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper/95 backdrop-blur-md lg:hidden"
+      >
+        <ul className="grid grid-cols-4">
+          {views.map((item) => (
+            <li key={item}>
+              <a
+                href={`#${item}`}
+                aria-current={view === item ? "page" : undefined}
+                className={`block py-3 text-center text-[11px] ${
+                  view === item ? "font-semibold text-ink" : "text-ink-soft"
+                }`}
+              >
+                {titles[item]}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  );
+}
+
+const navIcons: Record<View, string> = {
+  projects: "M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z",
+  experience: "M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M4 7h16v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7z",
+  about: "M12 12a3.5 3.5 0 1 0-3.5-3.5A3.5 3.5 0 0 0 12 12zM5.5 19.5a6.5 6.5 0 0 1 13 0",
+  contact: "M4 6h16v12H4zM4 7l8 6 8-6",
+};
+
+function SideNav({ view }: { view: View }) {
+  return (
+    <nav aria-label="Sections">
+      <ul>
+        {views.map((item) => {
+          const current = view === item;
+          return (
+            <li key={item}>
+              <a
+                href={`#${item}`}
+                aria-current={current ? "page" : undefined}
+                className={`flex items-center gap-4 rounded-full px-3 py-3 text-xl hover:bg-ink/5 ${
+                  current ? "font-semibold text-ink" : "text-ink"
+                }`}
+              >
+                <svg viewBox="0 0 24 24" className="h-6 w-6 shrink-0" fill="none" stroke="currentColor" strokeWidth={current ? 2.2 : 1.7} aria-hidden="true">
+                  <path d={navIcons[item]} strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                {titles[item]}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  );
+}
+
+function Avatar({ className = "h-10 w-10" }: { className?: string }) {
+  return (
+    <span
+      className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-ink/10 text-ink-soft ${className}`}
+      aria-hidden="true"
+    >
+      <svg viewBox="0 0 24 24" className="mt-1 h-[78%] w-[78%]" fill="currentColor">
+        <circle cx="12" cy="8" r="3.3" />
+        <path d="M4.8 20.2c.9-3.6 3.6-5.4 7.2-5.4s6.3 1.8 7.2 5.4" />
+      </svg>
+    </span>
+  );
+}
+
+function ProjectFeed() {
+  return (
+    <ol>
+      {projects.map((project) => (
+        <li key={project.title} className="border-b border-line px-4 py-4">
+          <div className="flex gap-3">
+            <Avatar className="mt-0.5 h-10 w-10" />
+            <div className="min-w-0 flex-1">
+              <p className="text-[15px] leading-5">
+                <span className="font-semibold">{profile.name}</span>{" "}
+                <span className="text-ink-soft">@Kenny-svg · {project.lane}</span>
+              </p>
+              <h2 className="mt-1 text-[15px] font-semibold leading-5">{project.title}</h2>
+              <p className="mt-1 text-[15px] leading-6 text-ink">{project.summary}</p>
+              <p className="mt-1 text-[13px] text-ink-soft">{project.stack}</p>
+              <img
+                src={project.image}
+                alt={project.alt}
+                className="mt-3 aspect-[16/10] w-full rounded-2xl border border-line object-cover object-top"
+              />
+              <p className="mt-3 flex gap-5 text-[13px]">
+                <a
+                  href={project.live}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-copper hover:underline"
+                >
+                  Live
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+                {project.github ? (
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-ink-soft hover:text-copper hover:underline"
+                  >
+                    GitHub
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                ) : null}
+              </p>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function ExperienceFeed() {
+  return (
+    <ol>
+      {experience.map((job) => (
+        <li key={job.org} className="border-b border-line px-4 py-4">
+          <p className="text-[13px] text-ink-soft">{job.dates}</p>
+          <h2 className="mt-1 text-[15px] font-semibold">{job.role}</h2>
+          <p className="text-[15px] text-ink-soft">
+            {job.org} · {job.place}
+          </p>
+          {job.note ? <p className="mt-2 text-[15px] leading-6">{job.note}</p> : null}
+          <ul className="mt-3 space-y-2 text-[15px] leading-6">
+            {job.bullets.map((bullet) => (
+              <li key={bullet}>{bullet}</li>
+            ))}
+          </ul>
+          {job.related ? (
+            <div className="mt-4 border-l-2 border-copper pl-3">
+              <h3 className="text-[15px] font-semibold">{job.related.org}</h3>
+              <p className="text-[13px] text-ink-soft">
+                {job.related.role} · {job.related.dates}
+              </p>
+              <p className="mt-1 text-[15px] leading-6 text-ink-soft">{job.related.detail}</p>
+              <ul className="mt-2 space-y-2 text-[15px] leading-6">
+                {job.related.bullets.map((bullet) => (
+                  <li key={bullet}>{bullet}</li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+        </li>
+      ))}
+      <li className="border-b border-line px-4 py-4">
+        <h2 className="text-[15px] font-semibold">Independent protocols</h2>
+        <ul className="mt-3 space-y-3">
+          {protocols.map((protocol) => (
+            <li key={protocol.title}>
+              <a
+                href={protocol.href}
+                target="_blank"
+                rel="noreferrer"
+                className="text-[15px] font-semibold text-copper hover:underline"
+              >
+                {protocol.title}
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+              <p className="text-[15px] leading-6 text-ink-soft">{protocol.summary}</p>
+            </li>
+          ))}
+        </ul>
+      </li>
+    </ol>
+  );
+}
+
+function AboutFeed() {
+  return (
+    <div className="px-4 py-4">
+      <h2 className="font-serif text-2xl tracking-[-0.03em]">{profile.name}</h2>
+      <p className="mt-1 text-[15px] text-ink-soft">{profile.role}</p>
+      <p className="mt-3 text-[15px] leading-6">{profile.about}</p>
+      <div className="mt-6 space-y-4">
+        {practice.map((group, index) => (
+          <div key={group.title}>
+            <h3 className="text-[13px] font-semibold text-ink-soft">{skillLabels[index]}</h3>
+            <p className="mt-1 text-[15px] leading-6">{group.items.join(", ")}</p>
+          </div>
+        ))}
+      </div>
+      <h3 className="mt-6 text-[13px] font-semibold text-ink-soft">School</h3>
+      <ul className="mt-2 space-y-3">
+        {education.map((item) => (
+          <li key={item.title}>
+            <p className="text-[15px] font-semibold">{item.title}</p>
+            <p className="text-[15px] text-ink-soft">
+              {item.place} · {item.dates}
+            </p>
+          </li>
+        ))}
+      </ul>
+      <h3 className="mt-6 text-[13px] font-semibold text-ink-soft">Certificates</h3>
+      <ul className="mt-2 space-y-2">
+        {certifications.map((item) => (
+          <li key={item} className="text-[15px] leading-6">
+            {item}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function ContactFeed() {
+  return (
+    <div className="px-4 py-4">
+      <ProfileCard />
+    </div>
+  );
+}
+
+function ProfileCard() {
+  return (
+    <div className="rounded-2xl border border-line px-3 py-3">
+      <Avatar className="h-10 w-10" />
+      <h2 className="mt-2 font-serif text-lg tracking-[-0.03em]">{profile.name}</h2>
+      <p className="text-[14px] text-ink-soft">@Kenny-svg</p>
+      <p className="mt-2 text-[14px] leading-5">
+        Frontend engineer. I build interfaces in React, TypeScript, and Vue.
+      </p>
+      <ul className="mt-2 space-y-1 text-[14px]">
+        <li>
+          <a href={`mailto:${profile.email}`} className="text-copper hover:underline">
+            {profile.email}
+          </a>
+        </li>
+        <li>
+          <a href={profile.phoneHref} className="hover:underline">
+            {profile.phone}
+          </a>
+        </li>
+        <li>
+          <a href={profile.linkedin} target="_blank" rel="noreferrer" className="hover:underline">
+            LinkedIn
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        </li>
+        <li>
+          <a href={profile.github} target="_blank" rel="noreferrer" className="hover:underline">
+            GitHub
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        </li>
+        <li>
+          <a href={profile.cv} download="Kehinde-Fagbenro-CV.pdf" className="hover:underline">
+            Download CV
+          </a>
+        </li>
+      </ul>
+    </div>
+  );
+}
+
+function subscribe(onStoreChange: () => void) {
+  window.addEventListener("themechange", onStoreChange);
+  return () => window.removeEventListener("themechange", onStoreChange);
+}
+
+function ThemeButton() {
+  const theme = useSyncExternalStore(
+    subscribe,
+    () => (document.documentElement.dataset.theme === "web3" ? "web3" : "web2"),
+    () => "web2",
+  );
+
+  return (
+    <button
+      type="button"
+      className="shrink-0 rounded-full px-2 py-1 text-[13px] text-ink-soft hover:bg-ink/5 hover:text-ink"
+      onClick={() => {
+        const next = theme === "web2" ? "web3" : "web2";
+        document.documentElement.dataset.theme = next;
+        localStorage.setItem("kenhub-theme", next);
+        window.dispatchEvent(new Event("themechange"));
+      }}
+    >
+      {theme === "web2" ? "Night" : "Day"}
+    </button>
+  );
+}
