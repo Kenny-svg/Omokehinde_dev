@@ -92,18 +92,21 @@ export function Feed() {
 
       <section ref={column} className="h-dvh min-w-0 w-full overflow-y-auto border-line lg:w-1/2 lg:border-x">
         <div data-lenis-content>
-        <header className="sticky top-0 z-20 flex items-center gap-3 border-b border-line bg-paper/90 px-4 py-3 backdrop-blur-md">
-          <a href="#projects" className="flex h-9 w-9 items-center justify-center text-ink lg:hidden" aria-label={profile.name}>
+        <header className="sticky top-0 z-20 flex h-14 items-center gap-3 border-b border-line bg-paper/95 px-3 backdrop-blur-md">
+          <a href="#projects" className="flex h-9 w-9 shrink-0 items-center justify-center text-ink lg:hidden" aria-label={profile.name}>
             <LogoMark className="h-8 w-8" />
           </a>
           <Avatar className="hidden h-9 w-9 lg:inline-block" />
           <h1 className="min-w-0 flex-1 text-xl font-semibold tracking-[-0.02em] max-lg:text-center">{titles[view]}</h1>
+          <span className="lg:hidden">
+            <ThemeButton />
+          </span>
         </header>
         {view === "projects" ? <ProjectFeed /> : null}
         {view === "experience" ? <ExperienceFeed /> : null}
         {view === "about" ? <AboutFeed /> : null}
         {view === "contact" ? <ContactFeed /> : null}
-        <div className="h-16 lg:hidden" />
+        <div className="h-[calc(5.5rem+env(safe-area-inset-bottom))] lg:hidden" />
         </div>
       </section>
 
@@ -113,23 +116,28 @@ export function Feed() {
 
       <nav
         aria-label="Sections"
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper/95 backdrop-blur-md lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden"
       >
-        <ul className="grid grid-cols-4">
-          {views.map((item) => (
-            <li key={item}>
-              <a
-                href={`#${item}`}
-                aria-current={view === item ? "page" : undefined}
-                className={`flex flex-col items-center gap-1 py-2 text-[11px] ${
-                  view === item ? "font-semibold text-ink" : "text-ink-soft"
-                }`}
-              >
-                <NavIcon view={item} current={view === item} />
-                {titles[item]}
-              </a>
-            </li>
-          ))}
+        <ul className="grid grid-cols-4 px-2 pt-1">
+          {views.map((item) => {
+            const current = view === item;
+            return (
+              <li key={item}>
+                <a
+                  href={`#${item}`}
+                  aria-current={current ? "page" : undefined}
+                  className={`flex flex-col items-center gap-1 py-1.5 text-[11px] ${
+                    current ? "font-semibold text-ink" : "text-ink-soft"
+                  }`}
+                >
+                  <span className={`flex h-8 w-14 items-center justify-center rounded-full ${current ? "bg-ink text-paper" : ""}`}>
+                    <NavIcon view={item} current={current} />
+                  </span>
+                  {titles[item]}
+                </a>
+              </li>
+            );
+          })}
         </ul>
       </nav>
     </div>

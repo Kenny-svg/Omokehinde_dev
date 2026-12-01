@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Fraunces, Geist } from "next/font/google";
 import { Atmosphere } from "@/components/atmosphere";
 import "./globals.css";
@@ -17,6 +17,12 @@ const geist = Geist({
   weight: ["500", "600", "700"],
   variable: "--font-geist-sans",
 });
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://omokehinde-dev.vercel.app"),
