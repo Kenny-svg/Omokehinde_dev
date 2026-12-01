@@ -241,9 +241,7 @@ function ProjectFeed() {
       {visible.map((project, index) => (
         <li key={project.title} className="border-b border-line px-4 py-4">
           <Reveal index={index}>
-          <div className="flex gap-3">
-            <Avatar className="mt-0.5 h-10 w-10" />
-            <div className="min-w-0 flex-1">
+          <div className="min-w-0">
               <p className="text-[15px] leading-5">
                 <span className="font-semibold">{profile.name}</span>{" "}
                 <span className="text-ink-soft">@Kenny-svg · {project.lane}</span>
@@ -278,7 +276,6 @@ function ProjectFeed() {
                   </a>
                 ) : null}
               </p>
-            </div>
           </div>
           </Reveal>
         </li>
@@ -420,12 +417,8 @@ function ContactFeed() {
 function ProfileCard() {
   return (
     <div className="rounded-2xl border border-line px-3 py-3">
-      <img
-        src="/kehinde.jpg"
-        alt={profile.name}
-        className="aspect-[4/5] w-full rounded-2xl object-cover object-[center_18%]"
-      />
-      <h2 className="mt-3 font-serif text-lg tracking-[-0.03em]">{profile.name}</h2>
+      <Avatar className="h-10 w-10" />
+      <h2 className="mt-2 font-serif text-lg tracking-[-0.03em]">{profile.name}</h2>
       <p className="text-[14px] text-ink-soft">@Kenny-svg</p>
       <p className="mt-2 text-[14px] leading-5">
         Frontend engineer. I build interfaces in React, TypeScript, and Vue.
