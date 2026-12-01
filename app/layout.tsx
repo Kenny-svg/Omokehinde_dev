@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import { Fraunces, Geist } from "next/font/google";
 import { Atmosphere } from "@/components/atmosphere";
-import { Nav } from "@/components/nav";
-import { ScrollTop } from "@/components/scroll-top";
-import { SmoothScroll } from "@/components/smooth-scroll";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -50,14 +47,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         />
         <Atmosphere />
-        <SmoothScroll>
-          <a href="#content" className="skip-link">
-            Skip to content
-          </a>
-          <Nav />
-          {children}
-          <ScrollTop />
-        </SmoothScroll>
+        <a href="#content" className="skip-link">
+          Skip to content
+        </a>
+        {children}
       </body>
     </html>
   );
