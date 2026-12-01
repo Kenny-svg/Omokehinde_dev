@@ -169,15 +169,11 @@ function SideNav({ view }: { view: View }) {
 
 function Avatar({ className = "h-10 w-10" }: { className?: string }) {
   return (
-    <span
-      className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-ink/10 text-ink-soft ${className}`}
-      aria-hidden="true"
-    >
-      <svg viewBox="0 0 24 24" className="mt-1 h-[78%] w-[78%]" fill="currentColor">
-        <circle cx="12" cy="8" r="3.3" />
-        <path d="M4.8 20.2c.9-3.6 3.6-5.4 7.2-5.4s6.3 1.8 7.2 5.4" />
-      </svg>
-    </span>
+    <img
+      src="/kehinde.jpg"
+      alt=""
+      className={`inline-block shrink-0 rounded-full object-cover object-[center_22%] ${className}`}
+    />
   );
 }
 
@@ -354,8 +350,12 @@ function ContactFeed() {
 function ProfileCard() {
   return (
     <div className="rounded-2xl border border-line px-3 py-3">
-      <Avatar className="h-10 w-10" />
-      <h2 className="mt-2 font-serif text-lg tracking-[-0.03em]">{profile.name}</h2>
+      <img
+        src="/kehinde.jpg"
+        alt={profile.name}
+        className="aspect-[4/5] w-full rounded-2xl object-cover object-[center_18%]"
+      />
+      <h2 className="mt-3 font-serif text-lg tracking-[-0.03em]">{profile.name}</h2>
       <p className="text-[14px] text-ink-soft">@Kenny-svg</p>
       <p className="mt-2 text-[14px] leading-5">
         Frontend engineer. I build interfaces in React, TypeScript, and Vue.
