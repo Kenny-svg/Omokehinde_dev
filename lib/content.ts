@@ -210,14 +210,16 @@ export const experience: Role[] = [
     },
   },
   {
-    role: "Smart Contract Developer, intern",
+    role: "React team lead",
     org: "UltraRentz",
     place: "Remote — United Kingdom",
     dates: "October 2025 — June 2026",
+    note: "Internship. Led the React team while integrating the web3 frontend.",
     bullets: [
-      "Delivered a production-facing rent-deposit dApp so tenants and landlords could manage deposits on-chain, including wallet connection, transaction signing, and live contract state.",
-      "Connected React frontends to Solidity contracts with Ethers.js and contract ABIs for balance reads, deposit submission, and rental-agreement tracking.",
-      "Built responsive dashboards for on-chain balances, transaction status, agreement state, and gas and confirmation feedback, so fewer transactions failed.",
+      "Delivered a production-facing rent-deposit dApp UI so tenants and landlords could manage deposits on-chain, with wallet connection, transaction signing, and live contract state.",
+      "Connected the React app to the contracts with Ethers.js and ABIs for balance reads, deposit submission, and rental-agreement tracking.",
+      "Built responsive dashboards for on-chain balances, transaction status, and rental agreement state, so people did not have to use raw blockchain tools.",
+      "Kept frontend state aligned with deployed contract events, with clearer gas and confirmation feedback so fewer transactions failed.",
     ],
   },
   {
@@ -232,14 +234,14 @@ export const experience: Role[] = [
     ],
   },
   {
-    role: "Frontend Developer, contract",
+    role: "React developer, contract",
     org: "Webxiel",
     place: "Enugu, Nigeria",
     dates: "February 2023 — September 2023",
     bullets: [
-      "Delivered scalable, reusable frontend components and decreased UI defects by 35%.",
-      "Translated detailed UI designs into production interfaces at 95% design-to-implementation accuracy.",
-      "Improved content load time by 30% through REST integration patterns and lean client-side data handling.",
+      "Built reusable React components and cut UI defects by 35%.",
+      "Turned UI designs into production React interfaces at 95% design-to-implementation accuracy.",
+      "Improved content load time by 30% with REST integration and lean data handling in the React client.",
     ],
   },
 ];
