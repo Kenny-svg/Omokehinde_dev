@@ -93,8 +93,11 @@ export function Feed() {
       <section ref={column} className="h-dvh min-w-0 w-full overflow-y-auto border-line lg:w-1/2 lg:border-x">
         <div data-lenis-content>
         <header className="sticky top-0 z-20 flex items-center gap-3 border-b border-line bg-paper/90 px-4 py-3 backdrop-blur-md">
-          <Avatar className="h-9 w-9" />
-          <h1 className="text-xl font-semibold tracking-[-0.02em]">{titles[view]}</h1>
+          <a href="#projects" className="flex h-9 w-9 items-center justify-center text-ink lg:hidden" aria-label={profile.name}>
+            <LogoMark className="h-8 w-8" />
+          </a>
+          <Avatar className="hidden h-9 w-9 lg:inline-block" />
+          <h1 className="min-w-0 flex-1 text-xl font-semibold tracking-[-0.02em] max-lg:text-center">{titles[view]}</h1>
         </header>
         {view === "projects" ? <ProjectFeed /> : null}
         {view === "experience" ? <ExperienceFeed /> : null}
