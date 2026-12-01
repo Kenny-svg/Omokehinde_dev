@@ -30,15 +30,6 @@ export function Atmosphere() {
           backgroundImage: paperGrain,
         }}
       />
-      <div className="theme-web2 studio-marks" aria-hidden>
-        <span />
-        <span />
-        <span />
-        <span />
-      </div>
-      <p className="studio-spine" aria-hidden>
-        Kehinde Fagbenro
-      </p>
     </>
   );
 }
