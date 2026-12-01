@@ -96,7 +96,7 @@ export function Feed() {
           <a href="#projects" className="flex h-9 w-9 shrink-0 items-center justify-center text-ink lg:hidden" aria-label={profile.name}>
             <LogoMark className="h-8 w-8" />
           </a>
-          <Avatar className="hidden h-9 w-9 lg:inline-block" />
+          <Avatar className="h-9 w-9" />
           <h1 className="min-w-0 flex-1 text-xl font-semibold tracking-[-0.02em] max-lg:text-center">{titles[view]}</h1>
           <span className="lg:hidden">
             <ThemeButton />
@@ -185,6 +185,42 @@ function SideNav({ view }: { view: View }) {
   );
 }
 
+function Reveal({
+  children,
+  index = 0,
+}: {
+  children: React.ReactNode;
+  index?: number;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      el.classList.add("is-in");
+      return;
+    }
+    const root = el.closest("section");
+    const seen = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        el.classList.add("is-in");
+        seen.disconnect();
+      },
+      { root, threshold: 0.16, rootMargin: "0px 0px -8% 0px" },
+    );
+    seen.observe(el);
+    return () => seen.disconnect();
+  }, []);
+
+  return (
+    <div ref={ref} className="reveal" style={{ ["--reveal-delay" as string]: `${Math.min(index, 5) * 80}ms` }}>
+      {children}
+    </div>
+  );
+}
+
 function Avatar({ className = "h-10 w-10" }: { className?: string }) {
   return (
     <img
@@ -202,8 +238,9 @@ function ProjectFeed() {
   return (
     <>
       <ol>
-      {visible.map((project) => (
+      {visible.map((project, index) => (
         <li key={project.title} className="border-b border-line px-4 py-4">
+          <Reveal index={index}>
           <div className="flex gap-3">
             <Avatar className="mt-0.5 h-10 w-10" />
             <div className="min-w-0 flex-1">
@@ -243,6 +280,7 @@ function ProjectFeed() {
               </p>
             </div>
           </div>
+          </Reveal>
         </li>
       ))}
       </ol>
@@ -268,8 +306,9 @@ function ProjectFeed() {
 function ExperienceFeed() {
   return (
     <ol>
-      {experience.map((job) => (
+      {experience.map((job, index) => (
         <li key={job.org} className="border-b border-line px-4 py-4">
+          <Reveal index={index}>
           <p className="text-[13px] text-ink-soft">{job.dates}</p>
           <h2 className="mt-1 text-[15px] font-semibold">{job.role}</h2>
           <p className="text-[15px] text-ink-soft">
@@ -295,9 +334,11 @@ function ExperienceFeed() {
               </ul>
             </div>
           ) : null}
+          </Reveal>
         </li>
       ))}
       <li className="border-b border-line px-4 py-4">
+        <Reveal index={experience.length}>
         <h2 className="text-[15px] font-semibold">Independent protocols</h2>
         <ul className="mt-3 space-y-3">
           {protocols.map((protocol) => (
@@ -315,6 +356,7 @@ function ExperienceFeed() {
             </li>
           ))}
         </ul>
+        </Reveal>
       </li>
     </ol>
   );
@@ -323,17 +365,22 @@ function ExperienceFeed() {
 function AboutFeed() {
   return (
     <div className="px-4 py-4">
+      <Reveal>
       <h2 className="font-serif text-2xl tracking-[-0.03em]">{profile.name}</h2>
       <p className="mt-1 text-[15px] text-ink-soft">{profile.role}</p>
       <p className="mt-3 text-[15px] leading-6">{profile.about}</p>
+      </Reveal>
       <div className="mt-6 space-y-4">
         {practice.map((group, index) => (
-          <div key={group.title}>
+          <Reveal key={group.title} index={index + 1}>
+          <div>
             <h3 className="text-[13px] font-semibold text-ink-soft">{skillLabels[index]}</h3>
             <p className="mt-1 text-[15px] leading-6">{group.items.join(", ")}</p>
           </div>
+          </Reveal>
         ))}
       </div>
+      <Reveal index={4}>
       <h3 className="mt-6 text-[13px] font-semibold text-ink-soft">School</h3>
       <ul className="mt-2 space-y-3">
         {education.map((item) => (
@@ -345,6 +392,8 @@ function AboutFeed() {
           </li>
         ))}
       </ul>
+      </Reveal>
+      <Reveal index={5}>
       <h3 className="mt-6 text-[13px] font-semibold text-ink-soft">Certificates</h3>
       <ul className="mt-2 space-y-2">
         {certifications.map((item) => (
@@ -353,6 +402,7 @@ function AboutFeed() {
           </li>
         ))}
       </ul>
+      </Reveal>
     </div>
   );
 }
@@ -360,7 +410,9 @@ function AboutFeed() {
 function ContactFeed() {
   return (
     <div className="px-4 py-4">
-      <ProfileCard />
+      <Reveal>
+        <ProfileCard />
+      </Reveal>
     </div>
   );
 }
