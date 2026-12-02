@@ -1,5 +1,7 @@
 export const shell = "mx-auto w-full max-w-[1180px] px-5 md:px-10";
 
+export const siteUrl = "https://omokehinde.live";
+
 export const profile = {
   name: "Kehinde Fagbenro",
   given: "Kehinde",

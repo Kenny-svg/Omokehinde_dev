@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Geist } from "next/font/google";
 import { Atmosphere } from "@/components/atmosphere";
+import { profile, siteUrl } from "@/lib/content";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -24,18 +25,32 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  givenName: profile.given,
+  familyName: profile.family,
+  jobTitle: profile.role,
+  description: profile.summary,
+  url: siteUrl,
+  email: profile.email,
+  telephone: profile.phone,
+  sameAs: [profile.linkedin, profile.github],
+};
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://omokehinde-dev.vercel.app"),
+  metadataBase: new URL(siteUrl),
   title: "Kehinde Fagbenro — Frontend Engineer",
   description:
     "Kehinde Fagbenro makes interfaces that behave, in React, TypeScript, and Vue, with a little on-chain work when the story needs a wallet.",
-  authors: [{ name: "Kehinde Fagbenro" }],
+  authors: [{ name: "Kehinde Fagbenro", url: siteUrl }],
   alternates: { canonical: "/" },
   openGraph: {
     title: "Kehinde Fagbenro — Frontend Engineer",
     description:
       "Interfaces with a pulse. React, TypeScript, and Vue, plus a little on-chain work.",
-    url: "https://omokehinde-dev.vercel.app",
+    url: siteUrl,
     type: "website",
     locale: "en_NG",
   },
@@ -59,6 +74,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script
           dangerouslySetInnerHTML={{
             __html: `try{var t=localStorage.getItem("kenhub-theme");if(t==="web3")document.documentElement.dataset.theme="web3"}catch(e){}`,
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(person).replace(/</g, "\\u003c"),
           }}
         />
         <Atmosphere />
