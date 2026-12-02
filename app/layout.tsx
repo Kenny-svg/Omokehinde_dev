@@ -45,6 +45,9 @@ export const metadata: Metadata = {
   description:
     "Kehinde Fagbenro makes interfaces that behave, in React, TypeScript, and Vue, with a little on-chain work when the story needs a wallet.",
   authors: [{ name: "Kehinde Fagbenro", url: siteUrl }],
+  verification: {
+    google: "6Ggb9CbOkvy5m1RTBvVvp6fw-E48_rVveU6Gd3O3w8M",
+  },
   alternates: { canonical: "/" },
   openGraph: {
     title: "Kehinde Fagbenro — Frontend Engineer",
